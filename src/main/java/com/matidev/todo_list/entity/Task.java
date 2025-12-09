@@ -13,7 +13,6 @@ public class Task {
 	@GeneratedValue(strategy = GenerationType.IDENTITY) // El ID se autogenera (1, 2, 3 ...)
 	
 	private Long Id;
-	
 	private String title;
 	private String description;
 	private boolean completed = false; // Por defecto, la tarea no esta terminada

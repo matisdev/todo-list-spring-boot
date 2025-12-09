@@ -37,4 +37,21 @@ public class TaskService {
 		taskRepository.deleteById(id);
 	}
 	
+	// Actulizar los datos
+	public Task updateTask(Long id, Task info) {
+		// 1. Buscar la tarea por ID
+        // findById devuelve un "Optional" (una cajita que puede tener datos o estar vacía).
+		Task existingTask = taskRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Tarea no encontrada"));// Si la caja está vacía, explota.
+		
+		// 2. Actualizar los campos con la nueva información
+		existingTask.setTitle(info.getTitle());
+		existingTask.setDescription(info.getDescription());
+		existingTask.setCompleted(info.isCompleted());
+		
+		// 3. Guardar los cambios
+        // .save() es inteligente: si el objeto ya tiene ID, ACTUALIZA. Si no tiene, CREA.
+		return taskRepository.save(existingTask);
+	}
+	
 }
