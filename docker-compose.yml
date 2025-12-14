@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  # Nombre de nuestro servicio de base de datos
+  mysqldb:
+    image: mysql:5.7  # Descarga la versión 8.0 oficial de MySQL
+    container_name: todo-mysql-container # Nombre para identificarlo en Docker Desktop
+    ports:
+      - "3307:3306" # Abre el puerto 3306 (el estándar de MySQL)
+    environment:
+      MYSQL_ROOT_PASSWORD: root  # Contraseña del usuario raíz
+      MYSQL_DATABASE: todo_db    # Crea esta base de datos automáticamente al iniciar
+    volumes:
+      - mysql_data:/var/lib/mysql # Persistencia: Guarda los datos en un volumen de Docker (para que no se borren al apagar)
+
+volumes:
+  mysql_data:
